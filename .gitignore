@@ -1,0 +1,10 @@
+# Kết quả dựng (build.ps1 mặc định ghi vào out/)
+out/
+*.o
+*.elf
+*.bin
+# Trình chạy thử đã dựng
+test/runcore
+test/runcore.exe
+*.pdb
+__pycache__/
