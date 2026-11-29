@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bios:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1 -Zig (Get-Command zig).Source
+
+      - name: Checksum
+        run: sha256sum out/gamecenter-ps2-bios.bin | tee out/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gamecenter-ps2-bios
+          path: |
+            out/gamecenter-ps2-bios.bin
+            out/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --title "Game Center PS2 BIOS $GITHUB_REF_NAME" --notes-file .github/release-notes.md \
+            out/gamecenter-ps2-bios.bin out/SHA256SUMS.txt LICENSE NOTICE
+    permissions:
+      contents: write

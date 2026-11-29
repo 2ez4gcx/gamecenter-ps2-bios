@@ -1,3 +1,5 @@
+[![Build](https://github.com/2ez4gcx/gamecenter-ps2-bios/actions/workflows/build.yml/badge.svg)](https://github.com/2ez4gcx/gamecenter-ps2-bios/actions/workflows/build.yml) [![Release](https://img.shields.io/github/v/release/2ez4gcx/gamecenter-ps2-bios?include_prereleases)](https://github.com/2ez4gcx/gamecenter-ps2-bios/releases) [![Downloads](https://img.shields.io/github/downloads/2ez4gcx/gamecenter-ps2-bios/total)](https://github.com/2ez4gcx/gamecenter-ps2-bios/releases) [![License](https://img.shields.io/github/license/2ez4gcx/gamecenter-ps2-bios)](LICENSE)
+
 **Tiếng Việt** · [English](#english)
 
 # Game Center PS2 BIOS
@@ -5,6 +7,7 @@
 BIOS thay thế cho trình giả lập PlayStation 2, viết lại từ đầu, **không chứa mã hay dữ liệu nào của Sony**.
 Dùng với core PCSX2 (libretro, ví dụ LRPS2) để chơi game PS2 mà không cần BIOS dump từ máy thật.
 Đây là BIOS mà [Game Center](https://github.com/2ez4gcx/game-center-retro-launcher) dùng cho PS2 trên Android.
+Core PS2 cho Android đã gói sẵn BIOS này: [gamecenter-ps2](https://github.com/2ez4gcx/gamecenter-ps2).
 
 > **Tình trạng: thử nghiệm.** Mới chạy thử với **một** game (Naruto Ultimate Ninja 2, bản Mỹ). Game khác có thể
 > chưa chạy, nhất là game nạp module từ `rom0:` của BIOS gốc (thẻ nhớ, tay cầm).
@@ -127,6 +130,7 @@ Khi phân phối lại (kể cả đóng vào trình giả lập hay ứng dụn
 A replacement BIOS for PlayStation 2 emulators, written from scratch, **containing no Sony code or data**. Use it with a
 PCSX2 libretro core (e.g. LRPS2) to play PS2 games without a BIOS dumped from a real console. This is the BIOS that
 [Game Center](https://github.com/2ez4gcx/game-center-retro-launcher) uses for PS2 on Android.
+An Android PS2 core with this BIOS bundled: [gamecenter-ps2](https://github.com/2ez4gcx/gamecenter-ps2).
 
 > **Status: experimental.** Tested with **one** game only (Naruto Ultimate Ninja 2, USA). Other games may not run yet,
 > especially those that load the original BIOS's `rom0:` modules (memory card, controller).
