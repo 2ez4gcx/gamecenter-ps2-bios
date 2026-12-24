@@ -32,6 +32,10 @@ core phát ra, 100% = máy thật. So với core Play! (tự giả lập BIOS) t
 
 Trên máy tính (`pcsx2_libretro.dll`), game chạy qua phim mở đầu, menu, cắt cảnh và trận đấu 3D, 12000 khung hình không sập.
 
+**Core LRPS2 từ 11/12/2026 cần BIOS này bản sau v0.1.0.** Từ commit `ab44b17e`, core chỉ ánh xạ bộ nhớ theo bảng TLB như máy
+thật; v0.1.0 chưa khai báo RAM, thanh ghi và ROM trong đó nên mọi game đứng ở màn hình đen. Đã thử lại với core bản
+24/12/2026. GetBackers (bản Nhật) chưa chạy được: IOPRP trên đĩa không kèm module `SYSMEM` và BIOS này cũng chưa có.
+
 ## Những gì đã có
 
 | Phần | Tình trạng |
@@ -148,6 +152,11 @@ An Android PS2 core with this BIOS bundled: [gamecenter-ps2](https://github.com/
 | Galaxy Note 9 (Exynos 9810) | Logos, movies, title | 94–100% | 15–25% |
 | Galaxy Note 9 | 3D match | 45–81% | 15–25% |
 | Android x86_64 emulator | 3D match | 72–101% | 14–17% |
+
+**LRPS2 cores from 2026-12-11 on need a version of this BIOS newer than v0.1.0.** Since commit `ab44b17e` the core maps memory
+only through the TLB, as a real console does; v0.1.0 did not map RAM, registers and ROM there, so every game stayed on a
+black screen. Retested on a desktop with the core of 2026-12-24. GetBackers (Japan) does not run yet: its IOPRP image has no
+`SYSMEM` module and neither does this BIOS.
 
 **Building:** requires [Zig](https://ziglang.org/) (tested with 0.17.1); run `./build.ps1 -Zig <path to zig>`. The output
 is `out/gamecenter-ps2-bios.bin`; the build is reproducible (byte-identical to the release file).
